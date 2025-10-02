@@ -79,7 +79,7 @@ export class ProjectRunner {
         this.log('Bundle Start');
         const compiler = webpack(this.loadWebpackConfig());
         this.compiler = compiler;
-        this.stats = await promisify(compiler.run.bind(compiler))();
+        this.stats = await promisify(compiler!.run.bind(compiler))();
         if (this.throwOnBuildError && this.stats?.hasErrors()) {
             throw new Error(this.stats.toString({ colors: true }));
         }
@@ -105,7 +105,7 @@ export class ProjectRunner {
         this.compiler = compiler;
 
         const firstCompile = deferred<webpack.Stats | undefined>();
-        this.watchingHandle = compiler.watch(
+        this.watchingHandle = compiler!.watch(
             {
                 aggregateTimeout: 1,
             },
@@ -125,7 +125,7 @@ export class ProjectRunner {
         );
 
         await firstCompile.promise;
-        compiler.hooks.afterDone.tap('waitForRecompile', () => {
+        compiler!.hooks.afterDone.tap('waitForRecompile', () => {
             this.doneListeners.forEach((listener) => listener());
         });
 

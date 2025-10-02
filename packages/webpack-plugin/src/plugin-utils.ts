@@ -125,7 +125,7 @@ export function replaceMappedCSSAssetPlaceholders({
                     runtimeTemplate,
                     dependencyTemplates,
                     type: 'asset/resource',
-                    getData: () => data,
+                    getData: () => data as any,
                 });
 
                 if (!assetModule.buildInfo) {
