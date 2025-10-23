@@ -32,6 +32,9 @@
     "src",
     "!*/tsconfig.{json,tsbuildinfo}"
   ],
+  "engines": {
+    "node": ">=20"
+  },
   "author": "Wix.com",
   "license": "MIT"
 }
