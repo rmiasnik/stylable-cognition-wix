@@ -14,8 +14,38 @@
     "test": "node --enable-source-maps scripts/test-runner.js --parallel",
     "test:integrations": "npm run test -- --i",
     "test:core-packages": "npm run test -- --cp",
+    "test:coverage": "c8 npm run test",
     "test:coverage:dev": "npm run build && c8 -x 'packages/*/dist/test' -r html-spa npm run test && serve coverage",
     "prettify": "prettier . --write"
+  },
+  "c8": {
+    "all": true,
+    "include": [
+      "packages/*/dist/**/*.js"
+    ],
+    "exclude": [
+      "packages/*/dist/test/**",
+      "packages/*/dist/**/*.spec.js",
+      "packages/*/dist/**/*.d.ts",
+      "packages/e2e-test-kit/**",
+      "packages/dom-test-kit/**",
+      "packages/core-test-kit/**"
+    ],
+    "reporter": [
+      "text",
+      "text-summary",
+      "lcov",
+      "json",
+      "html"
+    ],
+    "lines": 80,
+    "statements": 80,
+    "functions": 75,
+    "branches": 75,
+    "check-coverage": true,
+    "report-dir": "./coverage",
+    "skip-full": false,
+    "clean": true
   },
   "devDependencies": {
     "@file-services/memory": "^10.0.1",
