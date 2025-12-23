@@ -9,7 +9,7 @@
     "./rule": "./dist/stylable-es-lint.js"
   },
   "scripts": {
-    "test": "mocha \"dist/test/**/*.spec.js\" --timeout 5000"
+    "test": "mocha \"dist/test/**/*.spec.js\""
   },
   "dependencies": {
     "@file-services/node": "^10.0.1",

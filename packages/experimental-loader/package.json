@@ -3,7 +3,7 @@
   "version": "6.1.1",
   "main": "dist/index.js",
   "scripts": {
-    "test": "mocha \"./dist/test/**/*.spec.js\" --timeout 20000"
+    "test": "mocha \"./dist/test/**/*.spec.js\""
   },
   "dependencies": {
     "@stylable/core": "^6.1.1",

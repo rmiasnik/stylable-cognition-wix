@@ -4,6 +4,7 @@ const { dirname } = require('path');
 module.exports = {
     colors: true,
     'enable-source-maps': true,
+    timeout: 20000,
     ...getRequire(),
 };
 

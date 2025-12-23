@@ -71,7 +71,7 @@ async function run() {
         .wrap(yargs.terminalWidth())
         .parse();
 
-    let { glob: globPath, timeout = 10000 } = createRunParameters({
+    const { glob: globPath } = createRunParameters({
         all,
         corePackages,
         glob,
@@ -79,14 +79,14 @@ async function run() {
         packages,
     });
 
-    timeout = timeoutOverride !== null && timeoutOverride !== undefined ? timeoutOverride : timeout;
-
     const childProcess = fork(
         require.resolve('mocha/bin/_mocha'),
         [
             globPath,
             ...(parallel ? ['--parallel'] : []),
-            ...(timeout !== undefined ? ['--timeout', String(timeout)] : []),
+            ...(timeoutOverride !== null && timeoutOverride !== undefined
+                ? ['--timeout', String(timeoutOverride)]
+                : []),
         ],
         { stdio: 'inherit' },
     );
@@ -96,7 +96,7 @@ async function run() {
 
 function createRunParameters({ integrations, packages, corePackages, all, glob }) {
     /**
-     * @type {{ glob: string; timeout?: number } | undefined}
+     * @type {{ glob: string } | undefined}
      */
     let runParameters = undefined;
 
@@ -112,7 +112,6 @@ function createRunParameters({ integrations, packages, corePackages, all, glob }
 
         runParameters = {
             glob: createTestFilesGlob(packagesList),
-            timeout: 20000,
         };
     } else if (corePackages) {
         runParameters = {
